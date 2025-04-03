@@ -1,8 +1,23 @@
 {
   "$schema": "https://json.schemastore.org/nest-cli",
   "collection": "@nestjs/schematics",
-  "sourceRoot": "src",
+  "sourceRoot": "apps/api-files/src",
   "compilerOptions": {
-    "deleteOutDir": true
+    "deleteOutDir": true,
+    "webpack": true,
+    "tsConfigPath": "apps/api-files/tsconfig.app.json"
+  },
+  "monorepo": true,
+  "root": "apps/api-files",
+  "projects": {
+    "api-files": {
+      "type": "application",
+      "root": "apps/api-files",
+      "entryFile": "main",
+      "sourceRoot": "apps/api-files/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/api-files/tsconfig.app.json"
+      }
+    }
   }
 }
