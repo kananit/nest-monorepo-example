@@ -9,7 +9,7 @@
     "format": "prettier --write \"apps/**/*.ts\" \"libs/**/*.ts\"",
     "lint": "eslint \"{src,apps,libs,test}/**/*.ts\" --fix",
     "build": "nest build",
-    "start:dev": "nest start --watch",
+    "start:dev": "env-cmd nest start --watch",
     "start:debug": "nest start --debug --watch",
     "start:prod": "node dist/apps/api-files/main",
     "test": "jest",
@@ -19,6 +19,7 @@
     "test:e2e": "jest --config ./apps/api-files/test/jest-e2e.json"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.782.0",
     "@nestjs/common": "^11.0.0",
     "@nestjs/core": "^11.0.0",
     "@nestjs/platform-express": "^11.0.0",
@@ -39,6 +40,7 @@
     "@types/supertest": "^6.0.0",
     "@typescript-eslint/eslint-plugin": "^7.0.0",
     "@typescript-eslint/parser": "^7.0.0",
+    "env-cmd": "^10.1.0",
     "eslint": "^8.42.0",
     "eslint-config-prettier": "^9.0.0",
     "eslint-plugin-prettier": "^5.0.0",
@@ -70,8 +72,12 @@
     "coverageDirectory": "./coverage",
     "testEnvironment": "node",
     "roots": [
-      "<rootDir>/apps/"
-    ]
+      "<rootDir>/apps/",
+      "<rootDir>/libs/"
+    ],
+    "moduleNameMapper": {
+      "^@app/module-minio(|/.*)$": "<rootDir>/libs/module-minio/src/$1"
+    }
   },
   "packageManager": "yarn@4.8.1"
 }

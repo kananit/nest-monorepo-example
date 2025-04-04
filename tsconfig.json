@@ -17,6 +17,13 @@
     "strictBindCallApply": false,
     "forceConsistentCasingInFileNames": false,
     "noFallthroughCasesInSwitch": false,
-    "paths": {}
+    "paths": {
+      "@app/module-minio": [
+        "libs/module-minio/src"
+      ],
+      "@app/module-minio/*": [
+        "libs/module-minio/src/*"
+      ]
+    }
   }
 }

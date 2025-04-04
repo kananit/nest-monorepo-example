@@ -18,6 +18,6 @@ async function bootstrap() {
     swaggerOptions: { defaultModelsExpandDepth: -1 },
   });
 
-  await app.listen(process.env.PORT_API ?? 5050);
+  await app.listen(process.env.PORT_API ?? 5005);
 }
 bootstrap();
